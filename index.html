@@ -4,99 +4,440 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ClinicCare - Hệ thống Đặt lịch Khám bệnh &amp; Tra cứu</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- HEADER -->
-  <header>
-    <div class="nav-container">
-      <a class="brand" id="brandLogo" href="#home">
-        <span class="brand-icon">+</span>
-        <span>ClinicCare</span>
+
+  <!-- ========================================================================
+       HEADER NAVIGATION
+       ======================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" onclick="switchView('home'); return false;">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        Clinic<span>Care</span>
       </a>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <button class="nav-btn active" data-view="home">Trang chủ</button>
-        <button class="nav-btn" data-view="booking">Đặt lịch khám</button>
-        <button class="nav-btn" data-view="admin">Tra cứu &amp; Quản lý</button>
+
+      <!-- Desktop Menu -->
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Trang chủ
+        </button>
+        <button class="nav-btn" data-view="booking" onclick="switchView('booking')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Đặt lịch khám
+        </button>
+        <button class="nav-btn" data-view="manage" onclick="switchView('manage')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Tra cứu &amp; Quản lý
+        </button>
       </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main>
-    <!-- GIAO DIỆN 0: TRANG CHỦ / TỔNG QUAN -->
-    <section id="view-home" class="view-section active">
-      <div class="hero">
-        <div>
-          <span class="hero-badge">Hệ thống đặt lịch y tế trực tuyến 24/7</span>
-          <h1>Chăm sóc sức khỏe chủ động, không cần chờ đợi</h1>
-          <p>
-            Đặt lịch khám nhanh chóng theo chuyên khoa và khung giờ mong muốn.
-            Nhận mã lịch hẹn ngay lập tức và dễ dàng tra cứu trạng thái bất cứ lúc nào.
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-white" data-goto="booking">Đặt lịch khám ngay</button>
-            <button class="btn btn-outline-white" data-goto="admin">Tra cứu lịch hẹn</button>
+  <!-- Mobile Dropdown Navigation -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Điều hướng di động">
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')">Trang chủ</button>
+    <button class="nav-btn" data-view="booking" onclick="switchView('booking')">Đặt lịch khám bệnh</button>
+    <button class="nav-btn" data-view="manage" onclick="switchView('manage')">Tra cứu &amp; Quản lý lịch hẹn</button>
+  </nav>
+
+  <!-- ========================================================================
+       MAIN CONTENT (3 SPA VIEWS)
+       ======================================================================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ====================================================================
+           GIAO DIỆN 0: TRANG CHỦ (TỔNG QUAN CLINICCARE)
+           ==================================================================== -->
+      <section id="view-home" class="view-section active">
+        <!-- Hero Banner -->
+        <div class="hero">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Phòng khám Đa khoa Chuẩn Quốc tế
+            </div>
+            <h1>Chăm sóc sức khỏe chủ động cùng <span>ClinicCare</span></h1>
+            <p>
+              Đặt lịch khám trực tuyến nhanh chóng chỉ trong 1 phút, không cần chờ đợi. Tra cứu và theo dõi trạng thái lịch hẹn mọi lúc, mọi nơi.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="switchView('booking')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Đặt lịch khám ngay
+              </button>
+              <button class="btn btn-secondary" onclick="switchView('manage')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Tra cứu lịch hẹn
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline SVG Medical Illustration (Ready to be replaced by optimized image in images/ if needed) -->
+          <div class="hero-visual">
+            <svg class="hero-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa y tế ClinicCare">
+              <rect x="20" y="20" width="380" height="300" rx="28" fill="#E0F2FE"/>
+              <circle cx="340" cy="70" r="36" fill="#CCFBF1"/>
+              <circle cx="75" cy="265" r="28" fill="#BAE6FD"/>
+              <!-- Main Clinic Card -->
+              <rect x="70" y="60" width="280" height="220" rx="20" fill="#FFFFFF"/>
+              <!-- Header bar -->
+              <rect x="94" y="84" width="110" height="14" rx="7" fill="#0284C7"/>
+              <rect x="94" y="108" width="160" height="10" rx="5" fill="#CBD5E1"/>
+              <!-- Medical Cross Badge -->
+              <rect x="276" y="78" width="50" height="50" rx="14" fill="#0D9488"/>
+              <path d="M301 91V115M289 103H313" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+              <!-- Calendar Rows -->
+              <rect x="94" y="142" width="232" height="44" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+              <circle cx="118" cy="164" r="10" fill="#DCFCE7"/>
+              <path d="M114 164L117 167L123 161" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="140" y="156" width="115" height="8" rx="4" fill="#334155"/>
+              <rect x="140" y="170" width="75" height="6" rx="3" fill="#94A3B8"/>
+
+              <rect x="94" y="200" width="232" height="44" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+              <circle cx="118" cy="222" r="10" fill="#FEF3C7"/>
+              <circle cx="118" cy="222" r="4" fill="#B45309"/>
+              <rect x="140" y="214" width="135" height="8" rx="4" fill="#334155"/>
+              <rect x="140" y="228" width="90" height="6" rx="3" fill="#94A3B8"/>
+            </svg>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="20" width="220" height="180" rx="22" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
-            <rect x="42" y="46" width="176" height="32" rx="8" fill="rgba(255,255,255,0.22)"/>
-            <circle cx="62" cy="62" r="7" fill="#99f6e4"/>
-            <rect x="78" y="57" width="90" height="10" rx="5" fill="#ffffff"/>
-            <rect x="42" y="94" width="80" height="82" rx="12" fill="rgba(255,255,255,0.92)"/>
-            <path d="M82 117V153M64 135H100" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/>
-            <rect x="136" y="94" width="82" height="22" rx="6" fill="rgba(255,255,255,0.25)"/>
-            <rect x="136" y="124" width="82" height="22" rx="6" fill="rgba(255,255,255,0.25)"/>
-            <rect x="136" y="154" width="58" height="22" rx="6" fill="#99f6e4"/>
-          </svg>
-        </div>
-      </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Tổng số lịch hẹn</div>
-          <div class="stat-value" id="statTotal">0</div>
+        <!-- Live Statistics from LocalStorage -->
+        <div class="stats-grid" aria-label="Thống kê lịch hẹn">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-total">0</h3>
+              <p>Tổng lịch hẹn</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-pending">0</h3>
+              <p>Chờ xác nhận</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-confirmed">0</h3>
+              <p>Đã xác nhận</p>
+            </div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Chờ xác nhận</div>
-          <div class="stat-value pending" id="statPending">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Đã xác nhận</div>
-          <div class="stat-value confirmed" id="statConfirmed">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Đã hủy</div>
-          <div class="stat-value cancelled" id="statCancelled">0</div>
-        </div>
-      </div>
 
-      <h2 class="section-title">Chuyên khoa khám bệnh</h2>
-      <div class="dept-grid">
-        <div class="dept-card">
-          <div>
-            <div class="dept-icon">🩺</div>
+        <!-- 4 Main Specialties -->
+        <div class="section-header">
+          <h2>Các Chuyên khoa Chính</h2>
+          <p>Đội ngũ bác sĩ giàu kinh nghiệm cùng trang thiết bị hiện đại sẵn sàng phục vụ bạn.</p>
+        </div>
+
+        <div class="dept-grid">
+          <!-- Khoa Nội -->
+          <div class="dept-card">
+            <div class="dept-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
             <h3>Khoa Nội</h3>
-            <p>Khám tổng quát, tim mạch, hô hấp, tiêu hóa và các bệnh lý nội khoa.</p>
+            <p>Khám tổng quát, tim mạch, hô hấp, tiêu hóa và tầm soát bệnh lý mạn tính.</p>
+            <button class="btn btn-secondary btn-sm" onclick="bookDepartment('Nội')">Đặt lịch Khoa Nội</button>
           </div>
-          <button class="btn btn-outline btn-sm" data-quick-dept="Nội">Đặt lịch Khoa Nội</button>
-        </div>
 
-        <div class="dept-card">
-          <div>
-            <div class="dept-icon">🩹</div>
+          <!-- Khoa Ngoại -->
+          <div class="dept-card">
+            <div class="dept-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
             <h3>Khoa Ngoại</h3>
-            <p>Tư vấn chấn thương, cơ xương khớp, tiểu phẫu và theo dõi hậu phẫu.</p>
+            <p>Tư vấn tiểu phẫu, chấn thương chỉnh hình, điều trị vết thương và chăm sóc hậu phẫu.</p>
+            <button class="btn btn-secondary btn-sm" onclick="bookDepartment('Ngoại')">Đặt lịch Khoa Ngoại</button>
           </div>
-          <button class="btn btn-outline btn-sm" data-quick-dept="Ngoại">Đặt lịch Khoa Ngoại</button>
+
+          <!-- Khoa Nhi -->
+          <div class="dept-card">
+            <div class="dept-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3>Khoa Nhi</h3>
+            <p>Chăm sóc sức khỏe toàn diện cho trẻ nhỏ, tư vấn dinh dưỡng và tiêm chủng định kỳ.</p>
+            <button class="btn btn-secondary btn-sm" onclick="bookDepartment('Nhi')">Đặt lịch Khoa Nhi</button>
+          </div>
+
+          <!-- Răng Hàm Mặt -->
+          <div class="dept-card">
+            <div class="dept-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C7 2 4 5.5 4 9.5c0 2.8 1.5 5 2 8 .4 2.5 1.5 4.5 3 4.5 1 0 1.5-1.5 2-3 .5-1.5 1.5-1.5 2 0 .5 1.5 1 3 2 3 1.5 0 2.6-2 3-4.5.5-3 2-5.2 2-8C20 5.5 17 2 12 2z"/></svg>
+            </div>
+            <h3>Răng Hàm Mặt</h3>
+            <p>Nha khoa tổng quát, lấy cao răng, điều trị tủy, niềng răng và phục hình thẩm mỹ.</p>
+            <button class="btn btn-secondary btn-sm" onclick="bookDepartment('Răng Hàm Mặt')">Đặt lịch Răng Hàm Mặt</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           GIAO DIỆN 1: ĐẶT LỊCH KHÁM BỆNH (CLIENT PORTAL)
+           ==================================================================== -->
+      <section id="view-booking" class="view-section">
+        <div class="page-title-bar">
+          <h2>Đặt lịch Khám bệnh</h2>
+          <p>Vui lòng điền đầy đủ thông tin bên dưới để nhận mã lịch hẹn tự động.</p>
         </div>
 
-        <div class="dept-card">
-          <div>
-            <div class="dept-icon">👶</div>
-            <h3>Khoa Nhi</h3>
-            <p>Chăm sóc sức khỏe trẻ em, dinh dưỡng, hô hấp và tư vấn phát triển.</p>
+        <div class="booking-layout">
+          <!-- Booking Form -->
+          <div class="card">
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <!-- Họ tên -->
+                <div class="form-group">
+                  <label for="fullName" class="form-label">Họ tên bệnh nhân <span class="required">*</span></label>
+                  <input type="text" id="fullName" name="fullName" class="form-control" placeholder="VD: Nguyễn Văn An" required />
+                  <span class="error-msg" id="err-fullName"></span>
+                </div>
+
+                <!-- Số điện thoại -->
+                <div class="form-group">
+                  <label for="phone" class="form-label">Số điện thoại <span class="required">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="VD: 0912345678" maxlength="10" required />
+                  <span class="error-msg" id="err-phone"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                  <label for="email" class="form-label">Email <span class="required">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="VD: an.nguyen@email.com" required />
+                  <span class="error-msg" id="err-email"></span>
+                </div>
+
+                <!-- Khoa khám -->
+                <div class="form-group">
+                  <label for="department" class="form-label">Khoa khám <span class="required">*</span></label>
+                  <select id="department" name="department" class="form-control" required>
+                    <option value="">-- Chọn chuyên khoa --</option>
+                    <option value="Nội">Nội</option>
+                    <option value="Ngoại">Ngoại</option>
+                    <option value="Nhi">Nhi</option>
+                    <option value="Răng Hàm Mặt">Răng Hàm Mặt</option>
+                  </select>
+                  <span class="error-msg" id="err-department"></span>
+                </div>
+
+                <!-- Ngày khám -->
+                <div class="form-group full-width">
+                  <label for="date" class="form-label">Ngày khám <span class="required">*</span></label>
+                  <input type="date" id="date" name="date" class="form-control" required />
+                  <span class="error-msg" id="err-date"></span>
+                </div>
+
+                <!-- Khung giờ khám -->
+                <div class="form-group full-width">
+                  <span class="form-label">Khung giờ khám <span class="required">*</span></span>
+                  <div class="time-slot-grid">
+                    <label class="time-card">
+                      <input type="radio" name="timeSlot" value="Sáng: 08:00 - 11:30" />
+                      <div class="time-card-content">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                        <div>
+                          <div class="time-card-title">Buổi Sáng</div>
+                          <div class="time-card-sub">08:00 - 11:30</div>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="time-card">
+                      <input type="radio" name="timeSlot" value="Chiều: 13:30 - 17:00" />
+                      <div class="time-card-content">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/></svg>
+                        <div>
+                          <div class="time-card-title">Buổi Chiều</div>
+                          <div class="time-card-sub">13:30 - 17:00</div>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                  <span class="error-msg" id="err-timeSlot"></span>
+                </div>
+
+                <!-- Triệu chứng bệnh -->
+                <div class="form-group full-width">
+                  <label for="symptoms" class="form-label">Triệu chứng bệnh <span class="required">*</span></label>
+                  <textarea id="symptoms" name="symptoms" class="form-control" placeholder="Mô tả ngắn gọn triệu chứng hiện tại (ví dụ: ho khan, sốt nhẹ 2 ngày, đau răng hàm dưới...)" required></textarea>
+                  <span class="error-msg" id="err-symptoms"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-secondary" onclick="clearFormErrors()">Làm mới</button>
+                <button type="submit" class="btn btn-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  Đặt lịch
+                </button>
+              </div>
+            </form>
           </div>
-          <button class="btn btn-outline btn-sm" data-quick-dept="Nhi">
+
+          <!-- Side Guide -->
+          <aside class="info-panel">
+            <h3>Lưu ý khi đặt lịch</h3>
+            <p>Hệ thống tự động cấp mã lịch hẹn ngay sau khi bạn hoàn tất biểu mẫu.</p>
+            <ul class="info-list">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Vui lòng đến trước giờ khám 15 phút để làm thủ tục tiếp nhận.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Hotline hỗ trợ khẩn cấp: <strong>1900 1234</strong> (07:30 - 20:00).</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Thông tin bệnh nhân được bảo mật tuyệt đối theo quy định y tế.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           GIAO DIỆN 2: TRA CỨU & QUẢN LÝ LỊCH HẸN (ADMIN/SEARCH PORTAL)
+           ==================================================================== -->
+      <section id="view-manage" class="view-section">
+        <div class="page-title-bar">
+          <h2>Tra cứu &amp; Quản lý Lịch hẹn</h2>
+          <p>Tìm kiếm nhanh theo Mã lịch hẹn hoặc Số điện thoại, sắp xếp theo ngày và cập nhật trạng thái trực tiếp.</p>
+        </div>
+
+        <!-- Toolbar: Search, Status Filter, Date Sort -->
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="form-control" placeholder="Nhập Số điện thoại hoặc Mã lịch hẹn (VD: CC-4829...)" />
+          </div>
+
+          <select id="statusFilter" class="form-control" aria-label="Lọc theo trạng thái">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="Chờ xác nhận">Chờ xác nhận</option>
+            <option value="Đã xác nhận">Đã xác nhận</option>
+            <option value="Đã hủy">Đã hủy</option>
+          </select>
+
+          <select id="sortDate" class="form-control" aria-label="Sắp xếp theo ngày khám">
+            <option value="asc">Ngày khám: Tăng dần (Sớm nhất)</option>
+            <option value="desc">Ngày khám: Giảm dần (Mới nhất)</option>
+          </select>
+        </div>
+
+        <!-- Responsive Data Table -->
+        <div class="table-wrapper">
+          <table aria-label="Danh sách lịch hẹn">
+            <thead>
+              <tr>
+                <th>Mã lịch hẹn</th>
+                <th>Họ tên</th>
+                <th>Số điện thoại</th>
+                <th>Khoa</th>
+                <th>Ngày giờ khám</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsTableBody">
+              <!-- Rendered dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      &copy; 2026 <strong>ClinicCare</strong> - Hệ thống Quản lý Đặt lịch Khám bệnh &amp; Tra cứu. Thiết kế chuẩn Responsive.
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CUSTOM SUCCESS MODAL (NO ALERT)
+       ======================================================================== -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-box">
+      <div class="modal-icon-success">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 id="successModalTitle">Đặt lịch thành công!</h3>
+      <p>Lịch hẹn của bạn đã được ghi nhận vào hệ thống. Vui lòng lưu lại mã lịch hẹn để tra cứu.</p>
+
+      <div class="booking-code-box">
+        <div class="booking-code-label">Mã lịch hẹn của bạn</div>
+        <div class="booking-code-value" id="modalBookingCode">CC-0000-00000000</div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="copyBookingCode()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Sao chép mã
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="goToManageFromModal()">
+          Tra cứu lịch hẹn
+        </button>
+        <button type="button" class="btn btn-sm" style="color: var(--text-muted);" onclick="closeModal('successModal')">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPOINTMENT DETAIL MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box">
+      <h3 id="detailModalTitle" style="margin-bottom: 16px;">Chi tiết Lịch hẹn</h3>
+      <div class="detail-list" id="detailModalContent">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('detailModal')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
