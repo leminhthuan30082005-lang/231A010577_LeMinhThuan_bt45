@@ -342,6 +342,15 @@ button {
   align-items: center;
 }
 
+.hero-img {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.14);
+}
+
 .hero-svg {
   width: 100%;
   max-width: 380px;
