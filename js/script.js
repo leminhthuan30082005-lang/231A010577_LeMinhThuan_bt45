@@ -20,7 +20,7 @@ let latestCreatedCode = '';
    ======================================================================== */
 
 /**
- * Get today's date in YYYY-MM-DD format (local timezone)
+ * Lấy ngày hiện tại theo định dạng YYYY-MM-DD (múi giờ máy cục bộ)
  */
 function getTodayISO() {
   const now = new Date();
@@ -31,7 +31,7 @@ function getTodayISO() {
 }
 
 /**
- * Format YYYY-MM-DD to DD/MM/YYYY for display
+ * Định dạng YYYY-MM-DD sang DD/MM/YYYY để hiển thị
  */
 function formatDateVN(isoDate) {
   if (!isoDate) return '';
@@ -40,16 +40,20 @@ function formatDateVN(isoDate) {
 }
 
 /**
- * Generate Appointment ID: CC-[4 random digits]-[DDMMYYYY]
+ * Tạo mã lịch hẹn duy nhất theo cấu trúc: CC-[4 chữ số ngẫu nhiên]-[NgàyThángNăm]
  */
-function generateAppointmentId(isoDate) {
-  const random4 = Math.floor(1000 + Math.random() * 9000);
+function generateAppointmentId(isoDate, existingList = []) {
   const [y, m, d] = isoDate.split('-');
-  return `CC-${random4}-${d}${m}${y}`;
+  let code = '';
+  do {
+    const random4 = Math.floor(1000 + Math.random() * 9000);
+    code = `CC-${random4}-${d}${m}${y}`;
+  } while (existingList.some((item) => item.id === code));
+  return code;
 }
 
 /**
- * Escape HTML to prevent XSS when rendering user input
+ * Chống XSS khi render chuỗi người dùng nhập vào DOM
  */
 function escapeHTML(str) {
   const div = document.createElement('div');
@@ -58,7 +62,7 @@ function escapeHTML(str) {
 }
 
 /**
- * Show Toast notification
+ * Hiển thị thông báo Toast góc màn hình
  */
 function showToast(message, type = 'success') {
   const container = document.getElementById('toastContainer');
@@ -103,7 +107,7 @@ function saveAppointments(list) {
 }
 
 /**
- * Seed 3 realistic sample appointments if localStorage is empty
+ * Khởi tạo 3 lịch hẹn mẫu nếu localStorage đang trống
  */
 function seedInitialData() {
   const existing = getAppointments();
@@ -123,44 +127,45 @@ function seedInitialData() {
   const d2 = addDays(3);
   const d3 = addDays(2);
 
-  const samples = [
-    {
-      id: generateAppointmentId(d1),
-      fullName: 'Nguyễn Minh Quân',
-      phone: '0912345678',
-      email: 'minhquan.nguyen@gmail.com',
-      department: 'Nội',
-      date: d1,
-      timeSlot: 'Sáng: 08:00 - 11:30',
-      symptoms: 'Đau đầu nhẹ, mệt mỏi kéo dài 3 ngày, muốn kiểm tra huyết áp và tổng quát.',
-      status: 'Chờ xác nhận',
-      createdAt: new Date().toISOString()
-    },
-    {
-      id: generateAppointmentId(d2),
-      fullName: 'Trần Thị Mai Anh',
-      phone: '0987654321',
-      email: 'maianh.tran@gmail.com',
-      department: 'Răng Hàm Mặt',
-      date: d2,
-      timeSlot: 'Chiều: 13:30 - 17:00',
-      symptoms: 'Ê buốt răng hàm dưới bên phải khi uống nước lạnh, cần kiểm tra sâu răng.',
-      status: 'Đã xác nhận',
-      createdAt: new Date().toISOString()
-    },
-    {
-      id: generateAppointmentId(d3),
-      fullName: 'Lê Hoàng Bảo Nam',
-      phone: '0903456789',
-      email: 'baonam.le@gmail.com',
-      department: 'Nhi',
-      date: d3,
-      timeSlot: 'Sáng: 08:00 - 11:30',
-      symptoms: 'Bé 5 tuổi ho có đờm nhẹ vào ban đêm, không sốt, ăn uống bình thường.',
-      status: 'Chờ xác nhận',
-      createdAt: new Date().toISOString()
-    }
-  ];
+  const samples = [];
+  samples.push({
+    id: generateAppointmentId(d1, samples),
+    fullName: 'Nguyễn Minh Quân',
+    phone: '0912345678',
+    email: 'minhquan.nguyen@gmail.com',
+    department: 'Nội',
+    date: d1,
+    timeSlot: 'Sáng: 08:00 - 11:30',
+    symptoms: 'Đau đầu nhẹ, mệt mỏi kéo dài 3 ngày, muốn kiểm tra huyết áp và tổng quát.',
+    status: 'Chờ xác nhận',
+    createdAt: new Date().toISOString()
+  });
+
+  samples.push({
+    id: generateAppointmentId(d2, samples),
+    fullName: 'Trần Thị Mai Anh',
+    phone: '0987654321',
+    email: 'maianh.tran@gmail.com',
+    department: 'Răng Hàm Mặt',
+    date: d2,
+    timeSlot: 'Chiều: 13:30 - 17:00',
+    symptoms: 'Ê buốt răng hàm dưới bên phải khi uống nước lạnh, cần kiểm tra sâu răng.',
+    status: 'Đã xác nhận',
+    createdAt: new Date().toISOString()
+  });
+
+  samples.push({
+    id: generateAppointmentId(d3, samples),
+    fullName: 'Lê Hoàng Bảo Nam',
+    phone: '0903456789',
+    email: 'baonam.le@gmail.com',
+    department: 'Nhi',
+    date: d3,
+    timeSlot: 'Sáng: 08:00 - 11:30',
+    symptoms: 'Bé 5 tuổi ho có đờm nhẹ vào ban đêm, không sốt, ăn uống bình thường.',
+    status: 'Chờ xác nhận',
+    createdAt: new Date().toISOString()
+  });
 
   saveAppointments(samples);
 }
@@ -170,21 +175,17 @@ function seedInitialData() {
    ======================================================================== */
 
 function switchView(viewName) {
-  // Hide all views
-  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+  document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add('active');
 
-  // Update active nav buttons (both desktop and mobile)
-  document.querySelectorAll('.nav-btn').forEach(btn => {
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
 
-  // Close mobile menu if open
   navMobile.classList.remove('open');
   menuToggle.setAttribute('aria-expanded', 'false');
 
-  // Refresh data when entering Home or Manage
   if (viewName === 'home') {
     updateHomeStats();
   } else if (viewName === 'manage') {
@@ -204,15 +205,14 @@ function bookDepartment(deptName) {
 function updateHomeStats() {
   const list = getAppointments();
   const total = list.length;
-  const pending = list.filter(a => a.status === 'Chờ xác nhận').length;
-  const confirmed = list.filter(a => a.status === 'Đã xác nhận').length;
+  const pending = list.filter((a) => a.status === 'Chờ xác nhận').length;
+  const confirmed = list.filter((a) => a.status === 'Đã xác nhận').length;
 
   document.getElementById('stat-total').textContent = total;
   document.getElementById('stat-pending').textContent = pending;
   document.getElementById('stat-confirmed').textContent = confirmed;
 }
 
-// Mobile Menu Toggle
 menuToggle.addEventListener('click', () => {
   const isOpen = navMobile.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -271,7 +271,7 @@ function validateBookingForm() {
     isValid = false;
   }
 
-  // 2. Số điện thoại (Regex VN: 10 chữ số bắt đầu bằng 0)
+  // 2. Số điện thoại (Regex Việt Nam: 10 chữ số bắt đầu bằng 0)
   const vnPhoneRegex = /^0\d{9}$/;
   if (!phone) {
     showFieldError('phone', 'Vui lòng nhập số điện thoại.');
@@ -322,8 +322,8 @@ function validateBookingForm() {
   return isValid;
 }
 
-// Real-time clear error on input
-['fullName', 'phone', 'email', 'department', 'date', 'symptoms'].forEach(id => {
+// Xóa lỗi ngay khi người dùng nhập lại
+['fullName', 'phone', 'email', 'department', 'date', 'symptoms'].forEach((id) => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener('input', () => clearFieldError(id));
@@ -331,18 +331,19 @@ function validateBookingForm() {
   }
 });
 
-document.querySelectorAll('input[name="timeSlot"]').forEach(radio => {
+document.querySelectorAll('input[name="timeSlot"]').forEach((radio) => {
   radio.addEventListener('change', () => clearFieldError('timeSlot'));
 });
 
-// Form Submit Handler
+// Xử lý submit Form Đặt lịch
 bookingForm.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!validateBookingForm()) return;
 
+  const list = getAppointments();
   const dateVal = document.getElementById('date').value;
   const newAppointment = {
-    id: generateAppointmentId(dateVal),
+    id: generateAppointmentId(dateVal, list),
     fullName: document.getElementById('fullName').value.trim(),
     phone: document.getElementById('phone').value.trim(),
     email: document.getElementById('email').value.trim(),
@@ -354,11 +355,10 @@ bookingForm.addEventListener('submit', (e) => {
     createdAt: new Date().toISOString()
   };
 
-  const list = getAppointments();
   list.unshift(newAppointment);
   saveAppointments(list);
 
-  // Update UI & Show Success Modal
+  // Hiển thị Modal thành công kèm Mã lịch hẹn
   latestCreatedCode = newAppointment.id;
   document.getElementById('modalBookingCode').textContent = newAppointment.id;
   openModal('successModal');
@@ -384,22 +384,25 @@ function renderAppointmentsTable() {
   const statusVal = statusFilter.value;
   const sortOrder = sortDate.value;
 
-  // Filter by search query (Phone or Appointment ID) and Status
-  let filtered = all.filter(item => {
-    const matchesQuery = !query ||
+  // Lọc theo Số điện thoại / Mã lịch hẹn và Trạng thái
+  let filtered = all.filter((item) => {
+    const matchesQuery =
+      !query ||
       item.phone.toLowerCase().includes(query) ||
       item.id.toLowerCase().includes(query);
     const matchesStatus = statusVal === 'all' || item.status === statusVal;
     return matchesQuery && matchesStatus;
   });
 
-  // Sort by Appointment Date
+  // Sắp xếp theo Ngày khám (Tăng dần / Giảm dần), cùng ngày ưu tiên Sáng trước Chiều
   filtered.sort((a, b) => {
-    if (sortOrder === 'asc') {
-      return a.date.localeCompare(b.date);
-    } else {
-      return b.date.localeCompare(a.date);
-    }
+    const dateCompare =
+      sortOrder === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+    if (dateCompare !== 0) return dateCompare;
+
+    const shiftA = a.timeSlot.startsWith('Sáng') ? 0 : 1;
+    const shiftB = b.timeSlot.startsWith('Sáng') ? 0 : 1;
+    return sortOrder === 'asc' ? shiftA - shiftB : shiftB - shiftA;
   });
 
   if (filtered.length === 0) {
@@ -419,7 +422,9 @@ function renderAppointmentsTable() {
     return;
   }
 
-  tableBody.innerHTML = filtered.map(item => `
+  tableBody.innerHTML = filtered
+    .map(
+      (item) => `
     <tr>
       <td><span class="code-badge">${escapeHTML(item.id)}</span></td>
       <td>
@@ -450,12 +455,14 @@ function renderAppointmentsTable() {
         </div>
       </td>
     </tr>
-  `).join('');
+  `
+    )
+    .join('');
 }
 
 function updateStatus(appointmentId, newStatus) {
   const list = getAppointments();
-  const index = list.findIndex(item => item.id === appointmentId);
+  const index = list.findIndex((item) => item.id === appointmentId);
   if (index === -1) return;
 
   list[index].status = newStatus;
@@ -466,7 +473,7 @@ function updateStatus(appointmentId, newStatus) {
 }
 
 function viewAppointmentDetail(appointmentId) {
-  const item = getAppointments().find(a => a.id === appointmentId);
+  const item = getAppointments().find((a) => a.id === appointmentId);
   if (!item) return;
 
   const content = document.getElementById('detailModalContent');
@@ -507,7 +514,6 @@ function viewAppointmentDetail(appointmentId) {
   openModal('detailModal');
 }
 
-// Event listeners for toolbar
 searchInput.addEventListener('input', renderAppointmentsTable);
 statusFilter.addEventListener('change', renderAppointmentsTable);
 sortDate.addEventListener('change', renderAppointmentsTable);
@@ -524,8 +530,7 @@ function closeModal(id) {
   document.getElementById(id).classList.remove('open');
 }
 
-// Close modal when clicking outside
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
+document.querySelectorAll('.modal-overlay').forEach((overlay) => {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) {
       overlay.classList.remove('open');
@@ -535,13 +540,24 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
 
 function copyBookingCode() {
   if (!latestCreatedCode) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard
+      .writeText(latestCreatedCode)
+      .then(() => showToast(`Đã sao chép mã ${latestCreatedCode}`, 'info'))
+      .catch(() => fallbackCopyCode(latestCreatedCode));
+  } else {
+    fallbackCopyCode(latestCreatedCode);
+  }
+}
+
+function fallbackCopyCode(text) {
   const tempInput = document.createElement('input');
-  tempInput.value = latestCreatedCode;
+  tempInput.value = text;
   document.body.appendChild(tempInput);
   tempInput.select();
   try {
     document.execCommand('copy');
-    showToast(`Đã sao chép mã ${latestCreatedCode}`, 'info');
+    showToast(`Đã sao chép mã ${text}`, 'info');
   } catch (err) {
     showToast('Không thể sao chép tự động, vui lòng sao chép thủ công.', 'info');
   }
@@ -559,13 +575,8 @@ function goToManageFromModal() {
    7. INITIALIZATION
    ======================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
-  // Set minimum selectable date to today
   dateInput.min = getTodayISO();
-
-  // Seed sample data if empty
   seedInitialData();
-
-  // Initial render
   updateHomeStats();
   renderAppointmentsTable();
 });
